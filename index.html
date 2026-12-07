@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Yılımız, Sude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, personal, warm — a love letter, not a brochure
+   IDEA: a sunset-lit photo album: polaroids pinned along a 3-year path, then a day plan
+   PICTURE: their Balat photo full-bleed under a sunset glow
+   COLOUR and TYPE: peach ground, plum ink, coral + apricot sunset; Instrument Serif titles, Caveat handwriting, Nunito body
+   LAYOUT: one column, phone-first; hero, counter, letter, album, sealed plan, sunset promise */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff3ec,#1c0f22);--ink:light-dark(#2b1430,#fbe9e2);--soft:light-dark(#7a5a72,#c9a9bd);
+--coral:#ff6b5a;--apri:#f7a75c;--rose:#e2557f;--plum:#5b2a63;--card:light-dark(#ffffff,#2a1730);--line:light-dark(#f2d3c6,#4a2a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,7vw,48px)}
+.hand{font-family:Caveat,cursive}
+.band{padding:clamp(40px,7vw,88px) max(5vw,18px)}
+.wrap{max-width:760px;margin:0 auto}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.env{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#7a3a78,#2b1430 70%);transition:opacity 1s ease .9s,visibility 0s 1.9s}
+.env.open{opacity:0;visibility:hidden}
+.env .box{text-align:center;color:#fff;padding:24px}
+.env .lt{position:relative;width:min(78vw,300px);aspect-ratio:3/2;margin:0 auto 26px;cursor:pointer;border:0;background:none;padding:0;perspective:800px}
+.env .lt:focus-visible{outline:3px solid #ffd27a;outline-offset:8px;border-radius:12px}
+.env .bk{position:absolute;inset:0;background:#f7d9c4;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.env .cd2{position:absolute;left:8%;right:8%;top:10%;height:80%;background:#fff8f0;border-radius:6px;display:grid;place-items:center;font-family:Caveat,cursive;font-size:28px;color:#e2557f;transition:transform 1s ease .35s}
+.env.open .cd2{transform:translateY(-55%)}
+.env .fr{position:absolute;inset:0;background:linear-gradient(160deg,#ffc9b0,#f4a98f);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:10px}
+.env .fl{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#f0a08a,#e88a7a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:2}
+.env.open .fl{transform:rotateX(180deg);z-index:0}
+.env .seal{position:absolute;left:50%;top:52%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#c0392b;display:grid;place-items:center;font-size:20px;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.35);transition:opacity .3s}
+.env.open .seal{opacity:0}
+.env h1{font-size:clamp(30px,8vw,44px);margin:0 0 6px}
+.env p{margin:0;opacity:.85;font-size:16px}
+.env .tap{display:inline-block;margin-top:18px;font-family:Caveat,cursive;font-size:26px;color:#ffd0a8;animation:pulse 2.2s ease-in-out infinite}
+.song{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 28px);background:rgba(43,20,48,.92);color:#fff;border-radius:999px;padding:8px 10px 8px 14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .8s ease 1.6s,transform .8s ease 1.6s}
+.song.show{opacity:1;transform:none;pointer-events:auto}
+.song .nm{flex:1;min-width:0;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .nm b{display:block;font-family:Caveat,cursive;font-size:20px;font-weight:700;color:#ffd0a8}
+.song a{white-space:nowrap;flex:none;display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:#1db954;color:#fff;text-decoration:none;font-weight:800;font-size:14px}
+.song a.yt{background:#ff3b30}
+.song .eq{display:flex;gap:2px;align-items:flex-end;height:16px}.song .eq i{width:3px;background:#ffd0a8;border-radius:2px;animation:eq 1s ease-in-out infinite}.song .eq i:nth-child(2){animation-delay:-.3s}.song .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.song .x{background:none;border:0;color:#fff;opacity:.7;font-size:18px;min-width:32px;height:44px;cursor:pointer}
+</style>
+<div class="env" id="env">
+  <div class="box">
+    <button class="lt" id="envbtn" type="button" aria-label="Zarfı aç">
+      <div class="bk"></div><div class="cd2">Sevgilim 💗</div><div class="fr"></div><div class="fl"></div><div class="seal">💌</div>
+    </button>
+    <h1>Sana bir şey hazırladım</h1>
+    <p>8 Aralık 2026 · 3. yılımız</p>
+    <span class="tap">zarfa dokun ✨</span>
+  </div>
+</div>
+<div class="song" id="song" role="region" aria-label="Şarkımız">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="nm"><b>Şarkımız</b>İkiye On Kala · Çözülüyorum Sana</span>
+  <a href="https://open.spotify.com/search/%C4%B0kiye%20On%20Kala%20%C3%87%C3%B6z%C3%BCl%C3%BCyorum%20Sana" target="_blank" rel="noopener" aria-label="Spotify'da dinle">▶ Spotify</a>
+  <a class="yt" href="https://www.youtube.com/results?search_query=%C4%B0kiye%20On%20Kala%20%C3%87%C3%B6z%C3%BCl%C3%BCyorum%20Sana" target="_blank" rel="noopener" aria-label="YouTube'da dinle">▶</a>
+  <button class="x" id="songx" type="button" aria-label="Kapat">×</button>
+</div>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(43,20,48,0) 30%,rgba(226,85,127,.45) 62%,rgba(91,42,99,.92) 100%)}
+.hero .in{padding:0 max(5vw,20px) clamp(40px,8vh,80px);max-width:900px}
+.hero .date{font-family:Caveat,cursive;font-size:26px;color:#ffd9b8;margin-bottom:6px}
+.hero h1{font-size:clamp(46px,11vw,96px);text-shadow:0 2px 24px rgba(43,20,48,.45)}
+.hero h1 em{color:#ffd0a8}
+.hero p{font-size:18px;max-width:30em;margin:14px 0 0;opacity:.95}
+.hearts{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-30px;font-size:18px;color:#ffc2c8;opacity:0;animation:up 9s linear infinite}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+.cue{display:block;margin-top:26px;font-size:14px;opacity:.85;letter-spacing:.02em}
+</style>
+<header class="hero">
+  <img src="img/balat.jpg" alt="Halit ve Sude, Balat'ın renkli sokaklarında el ele yürüyor">
+  <div class="hearts" aria-hidden="true"></div>
+  <div class="in">
+    <div class="date">8 Aralık 2023 → 8 Aralık 2026</div>
+    <h1>3. Yıl Dönümümüz Kutlu Olsun <em>Sevgilim</em></h1>
+    <p>Üç yıl, binlerce fotoğraf, sayısız kahkaha. Bu sayfa sadece senin için.</p>
+    <span class="cue">aşağı kaydır ↓</span>
+  </div>
+</header>
+
+<style>
+.count{background:linear-gradient(180deg,var(--plum),light-dark(#8a3a6e,#3a1d40));color:#fff;text-align:center}
+.count h2{color:#ffd0a8;font-size:clamp(28px,6vw,40px)}
+.count .sub{opacity:.8;margin:6px 0 26px}
+.clock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto}
+.clock div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 4px}
+.clock b{display:block;font:800 clamp(24px,7vw,42px)/1 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.clock small{font-size:13px;opacity:.8}
+.days{margin-top:24px;font-family:Caveat,cursive;font-size:28px;color:#ffd0a8}
+</style>
+<section class="band count">
+  <h2>Seninle geçen her an</h2>
+  <p class="sub">8 Aralık 2023'ten bu yana, saniyesi saniyesine</p>
+  <div class="clock" aria-live="off">
+    <div><b id="cy">3</b><small>yıl</small></div>
+    <div><b id="cd">0</b><small>gün</small></div>
+    <div><b id="ch">0</b><small>saat</small></div>
+    <div><b id="cm">0</b><small>dakika</small></div>
+    <div><b id="cs">0</b><small>saniye</small></div>
+  </div>
+  <div class="days">toplam <span id="total">1096</span> gün, ve daha nicesi 💗</div>
+</section>
+
+<style>
+.letter{background:var(--card);border-radius:22px;padding:clamp(26px,5vw,48px);box-shadow:0 20px 50px -24px rgba(91,42,99,.45);position:relative;border:1px solid var(--line)}
+.letter::before{content:"💌";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:38px}
+.letter p{font-size:clamp(22px,5vw,27px);line-height:1.4;margin:0 0 14px}
+.letter .sig{text-align:right;color:var(--rose);font-size:30px;margin:8px 0 0}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="letter hand">
+      <p>Sude,</p>
+      <p>Üç yıl önce mavi koltuklu bir amfide yan yana oturuyorduk. O gün bunun hayatımın en güzel hikâyesinin ilk sayfası olacağını bilmiyordum.</p>
+      <p>O günden beri aynı masada soru çözdük, yağmurda ıslandık, deniz kenarında rüzgâra karşı gülümsedik. Seninle en sıradan gün bile güzel bir güne dönüşüyor.</p>
+      <p>İyi ki varsın, iyi ki biz varız. Daha nice yıllara, sevgilim.</p>
+      <p class="sig">— Halit</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.album h2{text-align:center}
+.album .lead{text-align:center;color:var(--soft);margin:10px auto 34px;max-width:28em}
+.path{position:relative;max-width:760px;margin:0 auto;display:grid;gap:clamp(30px,6vw,56px)}
+.path::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line);transform:translateX(-1px)}
+.pol{position:relative;background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:0 18px 36px -18px rgba(43,20,48,.5);width:min(78%,380px);opacity:0;transform:translateY(26px) rotate(var(--r));transition:opacity .7s ease,transform .7s ease}
+.pol.on{opacity:1;transform:translateY(0) rotate(var(--r))}
+.pol.sl{justify-self:start;--r:-2.2deg}.pol.sr{justify-self:end;--r:2deg}
+.pol.full{width:min(62%,270px)}.pol.full img{aspect-ratio:auto;object-fit:contain}
+.yr{position:relative;justify-self:center;z-index:1;padding:6px 0}
+.yr span{display:inline-block;font:400 clamp(34px,8vw,48px)/1 "Instrument Serif",Georgia,serif;color:#fff;background:linear-gradient(90deg,var(--coral),var(--rose));padding:10px 26px 12px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(226,85,127,.8)}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#f2e6e0}
+.pol.wide img{aspect-ratio:16/11}
+.pol figcaption{color:#2b1430;padding-top:10px}
+.pol .d{font-size:13px;font-weight:800;color:#e2557f;letter-spacing:.02em}
+.pol .c{font-family:Caveat,cursive;font-size:24px;line-height:1.15}
+.pol.first{width:min(100%,560px);justify-self:center;--r:0deg}
+.pol.first .d::before{content:"✨ "}
+.pol::after{content:"";position:absolute;top:-10px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(247,167,92,.55);border-radius:2px}
+.info{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--rose);color:#fff;font:italic 800 20px/1 Georgia,serif;cursor:pointer;box-shadow:0 6px 16px -4px rgba(43,20,48,.6);z-index:2}
+.info:focus-visible{outline:3px solid var(--apri);outline-offset:2px}
+.tip{position:absolute;top:74px;right:14px;left:14px;background:#2b1430;color:#fff;font-family:Caveat,cursive;font-size:25px;line-height:1.2;padding:14px 16px;border-radius:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:3;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.tip::before{content:"";position:absolute;top:-8px;right:22px;border:8px solid transparent;border-top:0;border-bottom-color:#2b1430}
+.pol.tipon .tip{opacity:1;transform:none}
+@media(hover:hover){.info:hover+.tip{opacity:1;transform:none}}
+@media(max-width:600px){.path::before{left:18px}.pol,.pol.sl,.pol.sr{width:calc(100% - 28px);justify-self:end}.pol.full{width:min(70%,260px)}.yr{justify-self:start}}
+</style>
+<section class="band album">
+  <h2>Bizim üç yılımız</h2>
+  <p class="lead">Mavi koltuklardan bugüne, üç yılın en sevdiğim kareleri.</p>
+  <div class="path" id="path"></div>
+</section>
+
+<style>
+.why{background:linear-gradient(180deg,var(--bg),light-dark(#ffe9df,#24122b))}
+.why h2{text-align:center}
+.why .lead{text-align:center;color:var(--soft);margin:10px auto 26px;max-width:28em}
+.rg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rc{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:900px;font:inherit;color:inherit}
+.rc:focus-visible{outline:3px solid var(--apri);outline-offset:4px;border-radius:18px}
+.ri{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.rc.on .ri{transform:rotateY(180deg)}
+.rf,.rb{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:14px;box-shadow:0 14px 28px -18px rgba(91,42,99,.7)}
+.rf{background:linear-gradient(150deg,var(--coral),var(--rose) 60%,var(--plum));color:#fff}
+.rf b{display:block;font:400 44px/1 "Instrument Serif",Georgia,serif}
+.rf span{display:block;font-size:22px;margin-top:6px}
+.rb{background:var(--card);border:1px solid var(--line);transform:rotateY(180deg);font-family:Caveat,cursive;font-size:21px;line-height:1.15;text-align:center;color:var(--ink)}
+.rb small{display:block;font:800 11px/1 Nunito,sans-serif;color:var(--rose);margin-bottom:8px;letter-spacing:.04em}
+.why .all{display:block;margin:22px auto 0;font:800 15px/1 Nunito,sans-serif;color:var(--plum);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer}
+:root[data-theme=dark] .why .all{color:#ffd0a8}
+.why .cnt{text-align:center;margin-top:12px;font-family:Caveat,cursive;font-size:22px;color:var(--rose)}
+@media(max-width:700px){.rg{grid-template-columns:repeat(2,minmax(0,1fr))}.rc{aspect-ratio:4/5}.rb{font-size:19px;padding:12px}}
+</style>
+<section class="band why">
+  <h2>Seni sevmemin 12 sebebi</h2>
+  <p class="lead">Her kartta bir tane var. Dokun, çevir, oku. Aslında sayısı yok, ama on ikide durmam gerekti.</p>
+  <div class="rg" id="rg"></div>
+  <div class="cnt" id="rcnt">0 / 12 açıldı</div>
+  <button class="all" id="rall" type="button">Hepsini çevir</button>
+</section>
+
+<style>
+.gate{text-align:center;padding-bottom:clamp(50px,8vw,90px)}
+.gate p{color:var(--soft);margin:0 0 18px}
+.btn{font:800 18px/1 Nunito,sans-serif;color:#fff;border:0;border-radius:999px;padding:18px 30px;min-height:56px;cursor:pointer;background:linear-gradient(90deg,var(--coral),var(--rose));box-shadow:0 14px 30px -12px rgba(226,85,127,.8);animation:pulse 2.4s ease-in-out infinite}
+.btn:focus-visible{outline:3px solid var(--apri);outline-offset:4px}
+@keyframes pulse{50%{transform:scale(1.04)}}
+</style>
+<section class="band gate">
+  <p class="hand" style="font-size:26px">Bir de sürprizim var…</p>
+  <button class="btn" id="open" aria-expanded="false" aria-controls="plan">Bugün için bir planım var 💌</button>
+</section>
+
+<style>
+.plan{display:none;position:relative;background:linear-gradient(180deg,light-dark(#ffe6d8,#2a1730) 0%,light-dark(#fff3ec,#1c0f22) 100%);overflow:hidden}
+.plan.show{display:block;animation:fade .8s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}}
+.plan .wrap{max-width:820px}
+.ph{text-align:center}
+.ph .date{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;font-weight:800;font-size:15px;box-shadow:0 10px 24px -16px rgba(91,42,99,.5)}
+.ph .date b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--rose));color:#fff;font:800 20px/1 Nunito,sans-serif}
+.ph h2{margin-top:16px}
+.ph .lead{color:var(--soft);margin:10px auto 0;max-width:30em}
+.cd{margin:18px auto 0;display:inline-block;font-family:Caveat,cursive;font-size:26px;color:var(--rose)}
+.mapcard{margin:30px auto 8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 24px 50px -30px rgba(91,42,99,.6)}
+.mapcard svg{display:block;width:100%;height:auto;border-radius:16px}
+.mapcard .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 8px 4px;font-size:13px;color:var(--soft)}
+#rline{stroke-dasharray:6 7;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.pin{cursor:pointer}.pin:focus-visible circle{stroke:#ffd27a;stroke-width:3}
+.pin circle{transition:transform .2s;transform-box:fill-box;transform-origin:center}.pin:hover circle{transform:scale(1.12)}
+.tl{position:relative;margin-top:34px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--apri),var(--coral),var(--rose),var(--plum))}
+.st{position:relative;margin-bottom:14px}
+.st .dot{position:absolute;left:-34px;top:16px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 15px/1 Nunito,sans-serif;background:var(--c);box-shadow:0 0 0 5px var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:0 18px 36px -26px rgba(91,42,99,.55);border-top:5px solid var(--c);transition:transform .25s}
+.card:hover{transform:translateY(-2px)}
+.ct{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ic{font-size:30px;line-height:1}
+.tm{font:800 15px/1 Nunito,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:7px 11px;border-radius:999px;white-space:nowrap}
+.card h3{margin:0;font:800 21px/1.25 Nunito,sans-serif;flex:1 1 140px}
+.card p{margin:10px 0 0}
+.card .note{font-family:Caveat,cursive;font-size:24px;line-height:1.2;color:var(--rose);margin-top:8px}
+.card .go{margin-top:12px}
+.go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.go:focus-visible{outline:3px solid var(--apri)}
+.mv{display:flex;align-items:center;gap:8px;margin:12px 0 18px 4px;font-size:14px;font-weight:700;color:var(--soft)}
+.mv span{background:var(--card);border:1px dashed var(--line);border-radius:999px;padding:6px 12px}
+.st.now .card{box-shadow:0 0 0 3px var(--c),0 18px 36px -20px rgba(91,42,99,.7)}
+.st.now .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--c);animation:ping 1.6s ease-out infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+.st.now .tm::after{content:" · şu an buradayız"}
+.st.done .card{opacity:.6}
+.goal{background:linear-gradient(135deg,var(--plum),#8a3a6e);color:#fff;border:0;border-top:5px solid #ffd27a}
+.goal .note{color:#ffd0a8}.goal .tm{color:#ffd27a;background:rgba(255,255,255,.12)}
+.goal .go{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.route{text-align:center;margin:26px 0 10px}
+.route .go{background:var(--plum);color:#fff;border:0;min-height:52px;padding:0 24px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.ex h3{margin:0 0 8px;font:800 18px/1.3 Nunito,sans-serif}
+.ex p,.ex ul{margin:0;color:var(--soft)}
+.ex ul{padding-left:0;list-style:none;display:grid;gap:6px}
+.ex li::before{content:"✓ ";color:var(--rose);font-weight:800}
+@media(max-width:600px){.extras{grid-template-columns:minmax(0,1fr)}.card h3{font-size:19px}}
+</style>
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <div class="ph">
+      <div class="date"><b>8</b>Aralık 2026, Salı</div>
+      <h2>Bugün, 10.00'dan 14.45'e kadar</h2>
+      <p class="lead">Sıcak bir kahvaltı, bir kup griye, birlikte boyayacağımız bir çini ve bolca sen. Saat 14.45'te de okuldayız, söz.</p>
+      <div class="cd" id="cd"></div>
+    </div>
+    <div class="mapcard">
+      <svg viewBox="0 0 400 250" role="img" aria-label="Kadıköy sahilinde rotamızın temsili haritası: Moda Teras, Moda sahili, Baylan, Kadıköy rıhtımı ve Ziverbey'deki okul">
+        <defs><linearGradient id="mSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2bf"/><stop offset="1" stop-color="#ffb3a7"/></linearGradient></defs>
+        <rect width="400" height="250" fill="url(#mSea)"/>
+        <g fill="#fff" opacity=".55"><path d="M20 60q10-4 20 0t20 0" stroke="#fff" fill="none"/><path d="M30 150q10-4 20 0t20 0" stroke="#fff" fill="none"/><path d="M14 220q10-4 20 0t20 0" stroke="#fff" fill="none"/></g>
+        <path fill="#fff6ef" stroke="#f2c6b4" stroke-width="2" d="M120 0H400V250H170Q150 236 138 214Q120 196 98 200Q78 204 74 188Q72 172 94 166Q112 160 116 140Q118 118 104 104Q92 90 100 70Q108 52 96 34Q88 18 120 0Z"/>
+        <g fill="#e9f3dc"><ellipse cx="300" cy="200" rx="46" ry="22"/><ellipse cx="200" cy="60" rx="30" ry="14"/></g>
+        <g stroke="#f2d9cc" stroke-width="5" fill="none" stroke-linecap="round"><path d="M130 120H380"/><path d="M200 20V240"/><path d="M150 180Q230 150 380 160"/></g>
+        <text x="12" y="150" font-family="Caveat,cursive" font-size="17" fill="#b24f6e" transform="rotate(-90 12 150)">Marmara Denizi</text>
+        <text x="112" y="24" font-family="Nunito,sans-serif" font-size="9" font-weight="800" fill="#8a5a72">HAYDARPAŞA</text>
+        <path id="rline" fill="none" stroke="#e2557f" stroke-width="3.5" stroke-linecap="round" d="M92 180Q108 156 124 134Q138 140 146 152Q240 118 330 118"/>
+        <g class="pins"></g>
+        <g transform="translate(330 118)"><circle r="16" fill="#5b2a63"/><text y="5" text-anchor="middle" font-size="15">🎓</text></g>
+        <text x="300" y="148" font-family="Nunito,sans-serif" font-size="10" font-weight="800" fill="#5b2a63">ZİVERBEY · OKUL</text>
+        <text x="392" y="244" text-anchor="end" font-family="Nunito,sans-serif" font-size="8" fill="#a07890">temsili harita</text>
+      </svg>
+      <div class="cap"><span>3 durak, kısa yürüyüşler, son durak okul</span><span>Pinlere dokun, karta git</span></div>
+    </div>
+    <div class="tl" id="stops"></div>
+    <div class="route"><a class="go" id="routeLink" target="_blank" rel="noopener">🗺️ Tüm rotayı Google Haritalar'da aç</a></div>
+    <div class="extras">
+      <div class="ex"><h3>❄️ Hava soğuk olursa</h3><p>Hiç dert değil: kahvaltı, Baylan ve atölye içeride ve sıcak. Aradaki yürüyüşleri kısa tutarız, üşürsek taksiye bineriz. Güneş açarsa Moda Burnu'nda iki dakikalık bir fotoğraf molası veririz.</p></div>
+      <div class="ex"><h3>🎒 Yanına al</h3><ul><li>Atkı ve bere, hava 5 derece</li><li>Rahat ayakkabı</li><li>Kup griye için bol iştah</li><li>Ders çantan, 14.45'i unutmadık</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sunset{position:relative;color:#fff;text-align:center;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#f7a75c 0%,#ff6b5a 28%,#e2557f 55%,#5b2a63 100%)}
+.sunset::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#140a24 0%,#2b1540 40%,#4a1f4f 75%,#2b1430 100%);opacity:0;transition:opacity 5s ease 1s}
+.sunset.set::before{opacity:1}
+.sunset .in{max-width:760px;margin:0 auto}
+.sunset h2{font-size:clamp(34px,8vw,56px);text-shadow:0 2px 18px rgba(91,42,99,.35)}
+.sunset .intro{max-width:32em;margin:14px auto 26px;font-size:18px}
+.scene{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(20,10,36,.8);border:1px solid rgba(255,255,255,.25)}
+.scene svg{display:block;width:100%;height:auto}
+#dusk,#stars,#seaN{opacity:0;transition:opacity 4.5s ease 1.2s}
+.sunset.set #dusk,.sunset.set #seaN{opacity:1}
+.sunset.set #stars{opacity:1;transition-delay:3.5s}
+#sun{transition:transform 6s cubic-bezier(.45,.05,.4,1)}
+.sunset.set #sun{transform:translateY(50px)}
+#glow{transition:opacity 6s ease}.sunset.set #glow{opacity:.15}
+#refl{transition:opacity 5s ease}.sunset.set #refl{opacity:.12}
+#refl rect{transform-box:fill-box;transform-origin:center;animation:shim 3.2s ease-in-out infinite}
+#refl rect:nth-child(2n){animation-delay:-1.4s}#refl rect:nth-child(3n){animation-delay:-2.3s}
+@keyframes shim{50%{transform:scaleX(.55);opacity:.55}}
+.bird{animation:fly 26s linear infinite}.bird.b2{animation-duration:34s;animation-delay:-12s}.bird.b3{animation-duration:30s;animation-delay:-20s}
+@keyframes fly{from{transform:translateX(-60px)}to{transform:translateX(460px)}}
+#stars circle{animation:tw 2.6s ease-in-out infinite}#stars circle:nth-child(3n){animation-delay:-1s}#stars circle:nth-child(4n){animation-delay:-1.8s}
+@keyframes tw{50%{opacity:.25}}
+#lh{opacity:0}.sunset.set #lh{animation:lh 3.6s ease-out 4.8s infinite}
+@keyframes lh{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+#lamp,#lampp,#lights,#moon,.fwin{opacity:0;transition:opacity 2.5s ease 4s}.sunset.set #lamp,.sunset.set #lampp,.sunset.set #lights,.sunset.set .fwin{opacity:1}
+.sunset.set #moon{opacity:1;transition-delay:3s}
+#moon{transform-box:fill-box;transform-origin:center}.sunset.set #moon{animation:rise 5s ease-out 3s both}@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+#lights rect:nth-child(5n){animation:tw 3s ease-in-out infinite}
+#clouds{transition:opacity 5s ease 1s}.sunset.set #clouds{opacity:.22}
+.cloud{animation:drift 60s ease-in-out infinite alternate}.cloud.c2{animation-duration:80s;animation-delay:-20s}.cloud.c3{animation-duration:70s}.cloud.c4{animation-duration:90s;animation-delay:-40s}
+@keyframes drift{to{transform:translateX(26px)}}
+.ferry{animation:sail 48s linear infinite}
+#rays{transform-origin:300px 172px;animation:spin 90s linear infinite;transition:opacity 4s ease}.sunset.set #rays{opacity:0}
+@keyframes spin{to{transform:rotate(8deg)}}
+#spark,#haze{transition:opacity 4s ease}.sunset.set #spark,.sunset.set #haze{opacity:0}
+.sp{animation:tw 2.2s ease-in-out infinite}
+#nrefl,#bridgeL{opacity:0;transition:opacity 3s ease 4.2s}.sunset.set #nrefl,.sunset.set #bridgeL{opacity:1}
+#bridgeL path{animation:bl 6s ease-in-out infinite}@keyframes bl{50%{stroke:#7fd3ff}}
+#rim,#specs,#benchrim{transition:stroke 5s ease}.sunset.set #rim,.sunset.set #specs,.sunset.set #benchrim{stroke:#b9a7ff}
+.boat2{animation:sail2 70s linear infinite}@keyframes sail2{from{transform:translateX(420px)}to{transform:translateX(-40px)}}
+.hairw path{transform-box:fill-box;transform-origin:top left;animation:hw 3s ease-in-out infinite}@keyframes hw{50%{transform:rotate(8deg)}}
+
+@keyframes sail{from{transform:translateX(-70px)}to{transform:translateX(420px)}}
+.puff{animation:puff 3s ease-out infinite;transform-box:fill-box;transform-origin:center}.puff.p2{animation-delay:-1.5s}
+@keyframes puff{0%{opacity:.8;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-8px,-10px) scale(1.6)}}
+.sbtn{margin:26px auto 0;font:800 18px/1 Nunito,sans-serif;color:#5b2a63;background:#fff4e6;border:0;border-radius:999px;min-height:56px;padding:0 28px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,10,36,.7)}
+.sbtn:focus-visible{outline:3px solid #ffd27a;outline-offset:4px}
+.moonline{text-wrap:balance;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(28px,6.5vw,40px);line-height:1.15;margin:26px auto 0;color:#fff6dc;text-shadow:0 0 24px rgba(255,240,200,.45);opacity:0;transform:translateY(10px);transition:opacity 1.8s ease 4.6s,transform 1.8s ease 4.6s}
+.sunset.set .moonline{opacity:1;transform:none}
+.final{font-family:Caveat,cursive;font-size:clamp(30px,7vw,42px);line-height:1.15;margin:26px auto 0;max-width:16em;opacity:0;transform:translateY(12px);transition:opacity 1.6s ease 7s,transform 1.6s ease 7s;color:#ffe1b8}
+.sunset.set .final{opacity:1;transform:none}
+.ticket{position:relative;margin:34px auto 6px;max-width:420px;background:#fff4e6;color:#2b1430;border-radius:18px;padding:22px 26px 20px;text-align:left;box-shadow:0 20px 40px -20px rgba(20,10,36,.8);transform:rotate(-1.5deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:#7a3a6a;transform:translateY(-50%)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.sunset.set .ticket::before,.sunset.set .ticket::after{background:#3a1b48;transition:background 4s ease 1s}
+.ticket .k{font:800 13px/1 Nunito,sans-serif;letter-spacing:.06em;color:#e2557f}
+.ticket h3{font:400 30px/1.05 "Instrument Serif",Georgia,serif;margin:6px 0 12px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;padding-top:12px;border-top:2px dashed #f0c9b6;font-size:15px}
+.ticket dt{font-weight:800;color:#7a5a72}.ticket dd{margin:0}
+.ticket .from{font-family:Caveat,cursive;font-size:24px;color:#e2557f;text-align:right;margin-top:10px}
+.sunset .sig{font-family:Caveat,cursive;font-size:32px;margin-top:22px}
+</style>
+<footer class="band sunset" id="sunset">
+  <div class="in">
+    <h2>Bir de sana borcum var</h2>
+    <p class="intro">Saat 14.45'te okulda oluyoruz ama güneş bu mevsim 17.30'u geçince batıyor. En sevdiğin gün batımını o gün yakalayamıyoruz, o yüzden şimdilik Moda'dan görünen İstanbul'u buraya çizdim. Gerçeği de borcum olsun.</p>
+    <div class="scene">
+      <svg viewBox="0 0 400 360" role="img" aria-label="Moda sahilinden İstanbul: Süleymaniye, Ayasofya, Sultanahmet, Galata Kulesi ve köprünün ardında batan güneş, denizde Kız Kulesi ve vapur, önde bankta başını omzuna yaslamış iki sevgili ve korkulukta bir kedi">
+<defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3a7a"/><stop offset=".32" stop-color="#8a4a86"/><stop offset=".6" stop-color="#d9667a"/><stop offset=".85" stop-color="#f4935f"/><stop offset="1" stop-color="#f7b66f"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0820"/><stop offset=".5" stop-color="#25174a"/><stop offset=".85" stop-color="#6e2f68"/><stop offset="1" stop-color="#b9476e"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6e"/><stop offset=".3" stop-color="#d0587a"/><stop offset=".75" stop-color="#6b2a63"/><stop offset="1" stop-color="#3a1747"/></linearGradient>
+<linearGradient id="gSeaN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f2257"/><stop offset="1" stop-color="#0d0718"/></linearGradient>
+<linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a66b" stop-opacity="0"/><stop offset="1" stop-color="#f7b67a" stop-opacity=".4"/></linearGradient>
+<linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0b0"/><stop offset="1" stop-color="#ff8fa3"/></linearGradient>
+<linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1233"/><stop offset="1" stop-color="#160a1d"/></linearGradient>
+<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe4a8"/><stop offset=".6" stop-color="#ffb066"/><stop offset="1" stop-color="#f47a48"/></radialGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffcf8f" stop-opacity=".55"/><stop offset=".4" stop-color="#ff9e66" stop-opacity=".22"/><stop offset="1" stop-color="#ff8a5b" stop-opacity="0"/></radialGradient>
+<radialGradient id="gLamp"><stop offset="0" stop-color="#fff2c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+<radialGradient id="gMoonG"><stop offset="0" stop-color="#fff4d6" stop-opacity=".5"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+<clipPath id="cSky"><rect width="400" height="211"/></clipPath>
+</defs>
+<rect width="400" height="214" fill="url(#gSky)"/><rect id="dusk" width="400" height="214" fill="url(#gDusk)"/>
+<g id="stars" fill="#fff"><circle cx="66.1" cy="58.6" r="1.2"/><circle cx="48.7" cy="56.7" r="0.9"/><circle cx="202.0" cy="38.6" r="0.7"/><circle cx="252.9" cy="9.8" r="0.7"/><circle cx="274.3" cy="82.2" r="0.7"/><circle cx="333.7" cy="43.4" r="0.7"/><circle cx="83.2" cy="12.4" r="0.5"/><circle cx="84.6" cy="39.8" r="1.2"/><circle cx="152.8" cy="128.6" r="0.9"/><circle cx="205.5" cy="93.1" r="1.2"/><circle cx="49.2" cy="20.9" r="0.5"/><circle cx="186.5" cy="17.6" r="1.2"/><circle cx="118.1" cy="51.2" r="1.2"/><circle cx="331.4" cy="61.3" r="0.9"/><circle cx="211.9" cy="18.4" r="1.2"/><circle cx="245.8" cy="57.3" r="0.7"/><circle cx="218.4" cy="104.5" r="0.7"/><circle cx="218.9" cy="84.0" r="1.2"/><circle cx="89.1" cy="107.4" r="0.9"/><circle cx="393.8" cy="87.4" r="0.7"/><circle cx="140.9" cy="33.7" r="0.9"/><circle cx="357.3" cy="44.3" r="0.9"/><circle cx="289.3" cy="105.0" r="0.5"/><circle cx="246.0" cy="50.5" r="0.9"/><circle cx="41.9" cy="56.7" r="0.5"/><circle cx="60.6" cy="113.4" r="0.9"/><circle cx="240.1" cy="60.5" r="0.7"/><circle cx="166.1" cy="128.7" r="0.9"/><circle cx="337.2" cy="56.9" r="0.7"/><circle cx="337.8" cy="108.5" r="0.5"/><circle cx="132.0" cy="46.5" r="0.9"/><circle cx="342.6" cy="25.8" r="0.9"/><circle cx="115.8" cy="26.7" r="0.9"/><circle cx="312.1" cy="105.5" r="0.5"/><circle cx="341.0" cy="55.5" r="1.2"/><circle cx="302.9" cy="54.5" r="0.9"/><circle cx="380.7" cy="45.8" r="0.9"/><circle cx="108.3" cy="85.6" r="0.5"/><circle cx="302.0" cy="26.2" r="0.5"/><circle cx="154.4" cy="120.8" r="0.9"/><circle cx="368.1" cy="126.1" r="0.7"/><circle cx="86.6" cy="65.4" r="0.9"/><circle cx="336.0" cy="81.9" r="0.9"/><circle cx="330.2" cy="108.2" r="0.5"/><circle cx="146.5" cy="67.5" r="0.7"/><circle cx="30.7" cy="28.6" r="0.7"/><circle cx="229.6" cy="98.3" r="1.2"/><circle cx="17.1" cy="54.4" r="1.2"/><path d="M330 30l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z"/><path d="M120 22l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z"/></g>
+<g id="moon"><circle cx="64" cy="52" r="40" fill="url(#gMoonG)"/><circle cx="64" cy="52" r="22" fill="url(#gMoonG)"/><circle cx="64" cy="52" r="14" fill="#fff6dc"/><g fill="#e8dcc0" opacity=".7"><circle cx="59" cy="48" r="3.2"/><circle cx="68.5" cy="55" r="2.4"/><circle cx="61" cy="58.5" r="1.6"/><circle cx="70" cy="46" r="1.3"/><circle cx="56" cy="54" r="1.1"/></g></g>
+<g clip-path="url(#cSky)"><circle id="glow" cx="300" cy="188" r="110" fill="url(#gGlow)"/><g id="sun"><circle cx="300" cy="188" r="23" fill="url(#gSun)"/></g></g>
+<g id="clouds" opacity=".8"><g class="cloud c1" opacity="1"><path d="M14 92q19.2 -7 48.0 -4q19.2 -9 51.2 -3q28.799999999999997 -5 48.0 2q16.0 3 12.8 5z" fill="url(#gCloud)"/></g><g class="cloud c2" opacity="0.85"><path d="M200 60q20.4 -7 51.0 -4q20.4 -9 54.4 -3q30.599999999999998 -5 51.0 2q17.0 3 13.6 5z" fill="url(#gCloud)"/></g><g class="cloud c3" opacity="0.9"><path d="M240 132q15.6 -7 39.0 -4q15.6 -9 41.6 -3q23.4 -5 39.0 2q13.0 3 10.4 5z" fill="url(#gCloud)"/></g><g class="cloud c4" opacity="0.7"><path d="M70 140q14.399999999999999 -7 36.0 -4q14.399999999999999 -9 38.4 -3q21.599999999999998 -5 36.0 2q12.0 3 9.6 5z" fill="url(#gCloud)"/></g><g class="cloud c2" opacity="0.5"><path d="M130 40q13.2 -7 33.0 -4q13.2 -9 35.2 -3q19.8 -5 33.0 2q11.0 3 8.8 5z" fill="url(#gCloud)"/></g></g>
+<g fill="none" stroke="#3a1745" stroke-width="1.4" stroke-linecap="round"><path class="bird " transform="translate(40 78) scale(1)" d="M0 0q5-6 10-1q5-5 10 1"/><path class="bird b2" transform="translate(14 108) scale(0.8)" d="M0 0q5-6 10-1q5-5 10 1"/><path class="bird b3" transform="translate(128 60) scale(0.6)" d="M0 0q5-6 10-1q5-5 10 1"/><path class="bird b2" transform="translate(196 94) scale(0.5)" d="M0 0q5-6 10-1q5-5 10 1"/><path class="bird " transform="translate(150 72) scale(0.45)" d="M0 0q5-6 10-1q5-5 10 1"/></g>
+<path fill="#a24f80" opacity=".55" d="M0 212 V197 Q30 188 60 192 Q100 183 140 189 Q190 185 230 192 Q262 196 290 201 V212Z"/>
+<g fill="#8b3f74" opacity=".65"><rect x="0.0" y="195.8" width="5.4" height="16.2"/><rect x="5.4" y="195.0" width="4.1" height="17.0"/><rect x="9.7" y="192.9" width="8.0" height="19.1"/><rect x="18.9" y="196.0" width="6.0" height="16.0"/><rect x="26.0" y="195.4" width="4.0" height="16.6"/><rect x="31.4" y="191.5" width="4.8" height="20.5"/><rect x="37.0" y="196.9" width="7.0" height="15.1"/><rect x="44.2" y="191.8" width="4.8" height="20.2"/><rect x="50.0" y="193.9" width="5.7" height="18.1"/><rect x="56.9" y="191.3" width="3.5" height="20.7"/><rect x="60.9" y="196.9" width="6.9" height="15.1"/><rect x="68.0" y="195.3" width="4.3" height="16.7"/><rect x="73.7" y="192.8" width="7.2" height="19.2"/><rect x="82.4" y="196.5" width="3.7" height="15.5"/><rect x="86.4" y="196.4" width="5.4" height="15.6"/><rect x="91.9" y="194.0" width="5.5" height="18.0"/><rect x="98.3" y="195.4" width="4.9" height="16.6"/><rect x="103.3" y="193.1" width="4.5" height="18.9"/><rect x="108.3" y="195.8" width="6.6" height="16.2"/><rect x="115.5" y="196.0" width="3.9" height="16.0"/><rect x="119.7" y="191.6" width="6.5" height="20.4"/><rect x="126.5" y="196.0" width="7.5" height="16.0"/><rect x="135.4" y="191.9" width="4.9" height="20.1"/><rect x="140.6" y="196.9" width="8.0" height="15.1"/><rect x="149.6" y="195.3" width="6.0" height="16.7"/><rect x="156.6" y="195.6" width="5.3" height="16.4"/><rect x="162.7" y="191.1" width="5.3" height="20.9"/><rect x="169.0" y="192.1" width="6.9" height="19.9"/><rect x="177.4" y="194.1" width="7.6" height="17.9"/><rect x="185.8" y="192.8" width="6.6" height="19.2"/><rect x="192.6" y="196.8" width="4.6" height="15.2"/><rect x="198.4" y="193.9" width="6.0" height="18.1"/><rect x="205.0" y="192.8" width="4.7" height="19.2"/><rect x="210.3" y="191.7" width="6.3" height="20.3"/><rect x="217.5" y="193.2" width="4.5" height="18.8"/><rect x="223.4" y="194.0" width="6.4" height="18.0"/><rect x="230.8" y="192.9" width="5.9" height="19.1"/><rect x="237.0" y="193.9" width="4.1" height="18.1"/><rect x="241.6" y="191.4" width="7.5" height="20.6"/><rect x="250.6" y="192.4" width="5.6" height="19.6"/><rect x="257.0" y="191.1" width="6.8" height="20.9"/><rect x="265.4" y="195.7" width="6.2" height="16.3"/><rect x="271.9" y="195.1" width="6.8" height="16.9"/><rect x="279.3" y="196.6" width="7.2" height="15.4"/></g>
+<g id="bridge" fill="none" stroke="#9a4a7e" stroke-width="1" opacity=".75">
+<path d="M330 197H400" stroke-width="1.6"/><path d="M378 197V168M385 197V168" stroke-width="1.8"/><path d="M381.5 168Q356 190 330 196M381.5 168Q395 186 400 190"/>
+</g>
+<g fill="#5b2762"><rect x="28" y="196" width="56" height="16"/><path d="M42.0 196A14 11.9 0 0 1 70.0 196Z"/><rect x="55.6" y="179.1" width=".8" height="5"/><circle cx="56" cy="178.6" r=".9"/><path d="M35.0 198A6 4.8 0 0 1 47.0 198Z"/><rect x="40.6" y="188.2" width=".8" height="5"/><circle cx="41" cy="187.7" r=".9"/><path d="M65.0 198A6 4.8 0 0 1 77.0 198Z"/><rect x="70.6" y="188.2" width=".8" height="5"/><circle cx="71" cy="187.7" r=".9"/><rect x="24.9" y="178.0" width="2.2" height="34"/><rect x="23.9" y="190.9" width="4.2" height="1.3"/><rect x="24.1" y="183.1" width="3.8000000000000003" height="1.1"/><path d="M24.9 178.0L26 169.0L27.1 178.0Z"/><rect x="25.7" y="166.0" width=".6" height="3"/><rect x="30.9" y="184.0" width="2.2" height="28"/><rect x="29.9" y="194.6" width="4.2" height="1.3"/><rect x="30.1" y="188.2" width="3.8000000000000003" height="1.1"/><path d="M30.9 184.0L32 175.0L33.1 184.0Z"/><rect x="31.7" y="172.0" width=".6" height="3"/><rect x="78.9" y="184.0" width="2.2" height="28"/><rect x="77.9" y="194.6" width="4.2" height="1.3"/><rect x="78.1" y="188.2" width="3.8000000000000003" height="1.1"/><path d="M78.9 184.0L80 175.0L81.1 184.0Z"/><rect x="79.7" y="172.0" width=".6" height="3"/><rect x="84.9" y="178.0" width="2.2" height="34"/><rect x="83.9" y="190.9" width="4.2" height="1.3"/><rect x="84.1" y="183.1" width="3.8000000000000003" height="1.1"/><path d="M84.9 178.0L86 169.0L87.1 178.0Z"/><rect x="85.7" y="166.0" width=".6" height="3"/></g>
+<g fill="#45194d"><rect x="124" y="192" width="50" height="20"/><rect x="118" y="198" width="62" height="14"/><path d="M130.0 192A19 11.8 0 0 1 168.0 192Z"/><rect x="148.6" y="175.2" width=".8" height="5"/><circle cx="149" cy="174.7" r=".9"/><path d="M128 192A9 7 0 0 1 140 192Z"/><path d="M158 192A9 7 0 0 1 170 192Z"/><rect x="132" y="184" width="4" height="8"/><rect x="162" y="184" width="4" height="8"/><rect x="114.7" y="172.0" width="2.6" height="40"/><rect x="113.7" y="187.2" width="4.6" height="1.3"/><rect x="113.9" y="178.0" width="4.2" height="1.1"/><path d="M114.7 172.0L116 163.0L117.3 172.0Z"/><rect x="115.7" y="160.0" width=".6" height="3"/><rect x="120.7" y="178.0" width="2.6" height="34"/><rect x="119.7" y="190.9" width="4.6" height="1.3"/><rect x="119.9" y="183.1" width="4.2" height="1.1"/><path d="M120.7 178.0L122 169.0L123.3 178.0Z"/><rect x="121.7" y="166.0" width=".6" height="3"/><rect x="174.7" y="176.0" width="2.6" height="36"/><rect x="173.7" y="189.7" width="4.6" height="1.3"/><rect x="173.9" y="181.4" width="4.2" height="1.1"/><path d="M174.7 176.0L176 167.0L177.3 176.0Z"/><rect x="175.7" y="164.0" width=".6" height="3"/><rect x="180.7" y="170.0" width="2.6" height="42"/><rect x="179.7" y="186.0" width="4.6" height="1.3"/><rect x="179.9" y="176.3" width="4.2" height="1.1"/><path d="M180.7 170.0L182 161.0L183.3 170.0Z"/><rect x="181.7" y="158.0" width=".6" height="3"/><rect x="196" y="194" width="52" height="18"/><rect x="190" y="201" width="64" height="11"/><path d="M205.0 194A17 13.9 0 0 1 239.0 194Z"/><rect x="221.6" y="175.1" width=".8" height="5"/><circle cx="222" cy="174.6" r=".9"/><path d="M198.0 196A8 6.0 0 0 1 214.0 196Z"/><rect x="205.6" y="185.0" width=".8" height="5"/><circle cx="206" cy="184.5" r=".9"/><path d="M230.0 196A8 6.0 0 0 1 246.0 196Z"/><rect x="237.6" y="185.0" width=".8" height="5"/><circle cx="238" cy="184.5" r=".9"/><path d="M193.0 200A5 3.5 0 0 1 203.0 200Z"/><rect x="197.6" y="191.5" width=".8" height="5"/><circle cx="198" cy="191.0" r=".9"/><path d="M241.0 200A5 3.5 0 0 1 251.0 200Z"/><rect x="245.6" y="191.5" width=".8" height="5"/><circle cx="246" cy="191.0" r=".9"/><rect x="184.8" y="172.0" width="2.4" height="40"/><rect x="183.8" y="187.2" width="4.4" height="1.3"/><rect x="184.0" y="178.0" width="4.0" height="1.1"/><path d="M184.8 172.0L186 163.0L187.2 172.0Z"/><rect x="185.7" y="160.0" width=".6" height="3"/><rect x="191.8" y="166.0" width="2.4" height="46"/><rect x="190.8" y="183.5" width="4.4" height="1.3"/><rect x="191.0" y="172.9" width="4.0" height="1.1"/><path d="M191.8 166.0L193 157.0L194.2 166.0Z"/><rect x="192.7" y="154.0" width=".6" height="3"/><rect x="249.8" y="166.0" width="2.4" height="46"/><rect x="248.8" y="183.5" width="4.4" height="1.3"/><rect x="249.0" y="172.9" width="4.0" height="1.1"/><path d="M249.8 166.0L251 157.0L252.2 166.0Z"/><rect x="250.7" y="154.0" width=".6" height="3"/><rect x="256.8" y="172.0" width="2.4" height="40"/><rect x="255.8" y="187.2" width="4.4" height="1.3"/><rect x="256.0" y="178.0" width="4.0" height="1.1"/><path d="M256.8 172.0L258 163.0L259.2 172.0Z"/><rect x="257.7" y="160.0" width=".6" height="3"/><rect x="178.8" y="180.0" width="2.4" height="32"/><rect x="177.8" y="192.2" width="4.4" height="1.3"/><rect x="178.0" y="184.8" width="4.0" height="1.1"/><path d="M178.8 180.0L180 171.0L181.2 180.0Z"/><rect x="179.7" y="168.0" width=".6" height="3"/><rect x="262.8" y="180.0" width="2.4" height="32"/><rect x="261.8" y="192.2" width="4.4" height="1.3"/><rect x="262.0" y="184.8" width="4.0" height="1.1"/><path d="M262.8 180.0L264 171.0L265.2 180.0Z"/><rect x="263.7" y="168.0" width=".6" height="3"/><rect x="88" y="203.3" width="4.5" height="12"/><rect x="93" y="203.3" width="4.5" height="12"/><rect x="98" y="204.5" width="4.5" height="12"/><rect x="103" y="200.7" width="4.5" height="12"/><rect x="108" y="200.5" width="4.5" height="12"/><rect x="113" y="204.8" width="4.5" height="12"/><rect x="266" y="204.7" width="4.5" height="10"/><rect x="271" y="202.6" width="4.5" height="10"/><rect x="276" y="202.6" width="4.5" height="10"/><rect x="281" y="205.5" width="4.5" height="10"/><rect x="286" y="204.9" width="4.5" height="10"/><rect x="291" y="204.9" width="4.5" height="10"/><rect x="296" y="204.6" width="4.5" height="10"/></g>
+<g fill="#4d1d55"><path d="M300 212Q330 199 372 198V212Z"/><rect x="304" y="202.8" width="5" height="14"/><rect x="310" y="200.4" width="5" height="14"/><rect x="316" y="199.6" width="5" height="14"/><rect x="322" y="203.6" width="5" height="14"/><rect x="328" y="200.7" width="5" height="14"/><rect x="334" y="203.6" width="5" height="14"/><rect x="340" y="198.7" width="5" height="14"/><rect x="346" y="203.9" width="5" height="14"/><rect x="352" y="199.4" width="5" height="14"/><rect x="358" y="200.1" width="5" height="14"/><rect x="364" y="197.7" width="5" height="14"/><rect x="370" y="197.1" width="5" height="14"/><rect x="331" y="176" width="13" height="26"/><rect x="329.5" y="174" width="16" height="3"/><path d="M330 174L337.5 157L345 174Z"/><rect x="337.1" y="151" width=".8" height="6"/></g>
+<rect y="180" width="400" height="34" fill="url(#gHaze)" id="haze"/>
+<g id="lights" fill="#ffd98a"><rect x="21.2" y="196.8" width="1.1" height="1.1"/><rect x="11.1" y="208.9" width="1.1" height="1.1"/><rect x="2.9" y="196.0" width="1.1" height="1.1"/><rect x="69.5" y="204.0" width="1.1" height="1.1"/><rect x="147.8" y="197.4" width="1.1" height="1.1"/><rect x="204.3" y="200.6" width="1.1" height="1.1"/><rect x="98.6" y="203.6" width="1.1" height="1.1"/><rect x="309.1" y="205.5" width="1.1" height="1.1"/><rect x="292.7" y="199.8" width="1.1" height="1.1"/><rect x="366.2" y="203.2" width="1.1" height="1.1"/><rect x="147.0" y="207.0" width="1.1" height="1.1"/><rect x="78.7" y="201.1" width="1.1" height="1.1"/><rect x="275.0" y="202.6" width="1.1" height="1.1"/><rect x="105.4" y="198.6" width="1.1" height="1.1"/><rect x="78.7" y="201.8" width="1.1" height="1.1"/><rect x="85.8" y="209.3" width="1.1" height="1.1"/><rect x="86.4" y="206.7" width="1.1" height="1.1"/><rect x="168.3" y="208.7" width="1.1" height="1.1"/><rect x="28.7" y="197.1" width="1.1" height="1.1"/><rect x="236.6" y="199.9" width="1.1" height="1.1"/><rect x="257.4" y="208.1" width="1.1" height="1.1"/><rect x="15.8" y="204.0" width="1.1" height="1.1"/><rect x="69.6" y="197.8" width="1.1" height="1.1"/><rect x="245.9" y="209.8" width="1.1" height="1.1"/><rect x="118.9" y="209.1" width="1.1" height="1.1"/><rect x="293.6" y="210.0" width="1.1" height="1.1"/><rect x="255.8" y="205.2" width="1.1" height="1.1"/><rect x="129.8" y="208.2" width="1.1" height="1.1"/><rect x="11.4" y="200.2" width="1.1" height="1.1"/><rect x="26.3" y="199.3" width="1.1" height="1.1"/><rect x="357.3" y="199.2" width="1.1" height="1.1"/><rect x="234.3" y="201.5" width="1.1" height="1.1"/><rect x="345.5" y="209.5" width="1.1" height="1.1"/><rect x="181.2" y="206.5" width="1.1" height="1.1"/><rect x="275.5" y="205.3" width="1.1" height="1.1"/><rect x="105.2" y="209.4" width="1.1" height="1.1"/><rect x="351.9" y="203.8" width="1.1" height="1.1"/><rect x="331.0" y="198.1" width="1.1" height="1.1"/><rect x="245.4" y="209.3" width="1.1" height="1.1"/><rect x="165.0" y="202.1" width="1.1" height="1.1"/><rect x="219.0" y="203.2" width="1.1" height="1.1"/><rect x="291.9" y="206.6" width="1.1" height="1.1"/><rect x="314.9" y="200.8" width="1.1" height="1.1"/><rect x="8.8" y="200.3" width="1.1" height="1.1"/><rect x="91.9" y="199.2" width="1.1" height="1.1"/><rect x="125.7" y="206.0" width="1.1" height="1.1"/><rect x="27.5" y="201.0" width="1.1" height="1.1"/><rect x="225.1" y="201.9" width="1.1" height="1.1"/><rect x="120.9" y="203.9" width="1.1" height="1.1"/><rect x="318.0" y="202.1" width="1.1" height="1.1"/><rect x="150.5" y="203.4" width="1.1" height="1.1"/><rect x="98.7" y="203.1" width="1.1" height="1.1"/><rect x="3.5" y="198.9" width="1.1" height="1.1"/><rect x="160.8" y="196.7" width="1.1" height="1.1"/><rect x="126.2" y="206.0" width="1.1" height="1.1"/><rect x="273.8" y="201.4" width="1.1" height="1.1"/><rect x="128.9" y="205.4" width="1.1" height="1.1"/><rect x="115.7" y="209.0" width="1.1" height="1.1"/><rect x="164.4" y="205.4" width="1.1" height="1.1"/><rect x="156.0" y="197.0" width="1.1" height="1.1"/><rect x="86.5" y="206.2" width="1.1" height="1.1"/><rect x="312.6" y="196.6" width="1.1" height="1.1"/><rect x="254.0" y="208.5" width="1.1" height="1.1"/><rect x="236.6" y="205.4" width="1.1" height="1.1"/><rect x="124.9" y="199.9" width="1.1" height="1.1"/><rect x="55.9" y="209.7" width="1.1" height="1.1"/><rect x="302.3" y="204.2" width="1.1" height="1.1"/><rect x="78.7" y="198.9" width="1.1" height="1.1"/><rect x="223.2" y="199.4" width="1.1" height="1.1"/><rect x="228.8" y="204.1" width="1.1" height="1.1"/><rect x="190.6" y="197.2" width="1.1" height="1.1"/><rect x="93.3" y="207.1" width="1.1" height="1.1"/><rect x="113.1" y="203.8" width="1.1" height="1.1"/><rect x="45.6" y="206.0" width="1.1" height="1.1"/><rect x="320.4" y="209.7" width="1.1" height="1.1"/><rect x="283.6" y="200.1" width="1.1" height="1.1"/><rect x="132.1" y="197.9" width="1.1" height="1.1"/><rect x="93.6" y="202.5" width="1.1" height="1.1"/><rect x="242.2" y="198.2" width="1.1" height="1.1"/><rect x="107.1" y="200.4" width="1.1" height="1.1"/><rect x="3.1" y="198.7" width="1.1" height="1.1"/><rect x="369.1" y="203.1" width="1.1" height="1.1"/><rect x="24.6" y="203.9" width="1.1" height="1.1"/><rect x="239.7" y="196.9" width="1.1" height="1.1"/><rect x="121.8" y="200.2" width="1.1" height="1.1"/><rect x="220.9" y="196.6" width="1.1" height="1.1"/><rect x="263.6" y="198.2" width="1.1" height="1.1"/><rect x="221.4" y="201.0" width="1.1" height="1.1"/><rect x="116.7" y="205.5" width="1.1" height="1.1"/><rect x="364.1" y="203.8" width="1.1" height="1.1"/><circle cx="149" cy="168" r="1.2"/><circle cx="222" cy="176" r="1.2"/><circle cx="337.5" cy="168" r="1.4"/></g>
+<g id="bridgeL"><path d="M330 197H400" stroke="#b58cff" stroke-width="1.4"/><path d="M381.5 168Q356 190 330 196M381.5 168Q395 186 400 190" stroke="#ff9ad5" stroke-width=".8" fill="none"/></g>
+<rect y="210" width="400" height="150" fill="url(#gSea)"/><rect id="seaN" y="210" width="400" height="150" fill="url(#gSeaN)"/>
+<g fill="#fff" opacity=".16"><rect x="228.3" y="261.6" width="29.6" height=".8" rx=".4"/><rect x="73.7" y="217.4" width="19.1" height=".8" rx=".4"/><rect x="23.2" y="268.8" width="23.4" height=".8" rx=".4"/><rect x="177.9" y="269.3" width="9.1" height=".8" rx=".4"/><rect x="318.1" y="275.6" width="15.4" height=".8" rx=".4"/><rect x="46.3" y="239.1" width="14.3" height=".8" rx=".4"/><rect x="103.8" y="271.7" width="16.4" height=".8" rx=".4"/><rect x="11.8" y="273.3" width="21.8" height=".8" rx=".4"/><rect x="191.2" y="229.9" width="12.3" height=".8" rx=".4"/><rect x="181.7" y="272.9" width="14.8" height=".8" rx=".4"/><rect x="28.9" y="223.6" width="12.8" height=".8" rx=".4"/><rect x="301.8" y="217.0" width="29.3" height=".8" rx=".4"/><rect x="85.9" y="272.1" width="8.1" height=".8" rx=".4"/><rect x="92.2" y="239.1" width="13.4" height=".8" rx=".4"/><rect x="355.0" y="221.6" width="24.6" height=".8" rx=".4"/><rect x="328.6" y="264.3" width="21.3" height=".8" rx=".4"/><rect x="104.0" y="285.3" width="18.2" height=".8" rx=".4"/><rect x="52.3" y="282.4" width="25.2" height=".8" rx=".4"/><rect x="178.5" y="246.7" width="17.7" height=".8" rx=".4"/><rect x="76.6" y="241.8" width="19.9" height=".8" rx=".4"/><rect x="245.2" y="281.9" width="19.5" height=".8" rx=".4"/><rect x="283.7" y="273.9" width="20.8" height=".8" rx=".4"/><rect x="206.6" y="220.1" width="18.0" height=".8" rx=".4"/><rect x="330.5" y="228.6" width="18.2" height=".8" rx=".4"/><rect x="250.4" y="218.1" width="16.4" height=".8" rx=".4"/><rect x="295.4" y="230.8" width="9.4" height=".8" rx=".4"/><rect x="69.3" y="278.5" width="19.2" height=".8" rx=".4"/><rect x="330.3" y="257.1" width="19.9" height=".8" rx=".4"/><rect x="385.0" y="246.1" width="12.1" height=".8" rx=".4"/><rect x="20.8" y="290.8" width="17.9" height=".8" rx=".4"/><rect x="169.7" y="282.6" width="21.6" height=".8" rx=".4"/><rect x="303.9" y="217.0" width="9.6" height=".8" rx=".4"/><rect x="317.8" y="288.7" width="25.9" height=".8" rx=".4"/><rect x="198.8" y="263.9" width="8.8" height=".8" rx=".4"/></g>
+<g id="refl" fill="#ffc47e" opacity=".7"><rect x="279.9" y="215.0" width="40.2" height="2.40" rx="1"/><rect x="276.0" y="220.2" width="48.1" height="2.30" rx="1"/><rect x="281.4" y="225.4" width="37.1" height="2.20" rx="1"/><rect x="283.1" y="230.6" width="33.8" height="2.10" rx="1"/><rect x="279.8" y="235.8" width="40.5" height="2.00" rx="1"/><rect x="281.2" y="241.0" width="37.7" height="1.90" rx="1"/><rect x="286.6" y="246.2" width="26.8" height="1.80" rx="1"/><rect x="288.8" y="251.4" width="22.4" height="1.70" rx="1"/><rect x="287.6" y="256.6" width="24.7" height="1.60" rx="1"/><rect x="288.3" y="261.8" width="23.5" height="1.50" rx="1"/><rect x="289.5" y="267.0" width="21.0" height="1.40" rx="1"/><rect x="290.6" y="272.2" width="18.8" height="1.30" rx="1"/><rect x="291.0" y="277.4" width="18.0" height="1.20" rx="1"/><rect x="297.3" y="282.6" width="5.5" height="1.10" rx="1"/><rect x="293.9" y="287.8" width="12.1" height="1.00" rx="1"/></g>
+<g id="spark" fill="#fff1cf" opacity=".6"><path class="sp" style="animation-delay:-2.0s" transform="translate(267.2 225.6)" d="M0 -2.4L.6 -.6 2.4 0 .6 .6 0 2.4-.6 .6-2.4 0-.6-.6z"/><path class="sp" style="animation-delay:-2.8s" transform="translate(280.3 222.9)" d="M0 -2.4L.6 -.6 2.4 0 .6 .6 0 2.4-.6 .6-2.4 0-.6-.6z"/><path class="sp" style="animation-delay:-0.7s" transform="translate(276.3 247.8)" d="M0 -2.4L.6 -.6 2.4 0 .6 .6 0 2.4-.6 .6-2.4 0-.6-.6z"/><path class="sp" style="animation-delay:-1.6s" transform="translate(302.2 272.8)" d="M0 -2.4L.6 -.6 2.4 0 .6 .6 0 2.4-.6 .6-2.4 0-.6-.6z"/><path class="sp" style="animation-delay:-1.7s" transform="translate(296.5 262.1)" d="M0 -2.4L.6 -.6 2.4 0 .6 .6 0 2.4-.6 .6-2.4 0-.6-.6z"/></g>
+<g id="nrefl" fill="#ffd98a"><rect x="262.6" y="216.1" width=".9" height="10.3" opacity="0.32"/><rect x="365.6" y="214.7" width=".9" height="20.4" opacity="0.51"/><rect x="299.6" y="216.4" width=".9" height="13.5" opacity="0.42"/><rect x="352.4" y="214.2" width=".9" height="17.6" opacity="0.54"/><rect x="309.2" y="214.7" width=".9" height="26.0" opacity="0.34"/><rect x="306.7" y="217.4" width=".9" height="13.9" opacity="0.44"/><rect x="234.5" y="216.6" width=".9" height="14.2" opacity="0.41"/><rect x="224.8" y="216.0" width=".9" height="21.0" opacity="0.32"/><rect x="171.9" y="216.3" width=".9" height="23.4" opacity="0.49"/><rect x="163.4" y="215.8" width=".9" height="18.8" opacity="0.35"/><rect x="129.7" y="217.3" width=".9" height="19.5" opacity="0.31"/><rect x="101.5" y="218.0" width=".9" height="10.5" opacity="0.47"/><rect x="161.8" y="214.1" width=".9" height="12.0" opacity="0.33"/><rect x="341.4" y="214.1" width=".9" height="24.6" opacity="0.60"/><rect x="154.5" y="214.2" width=".9" height="20.8" opacity="0.59"/><rect x="165.6" y="216.3" width=".9" height="23.3" opacity="0.48"/><rect x="121.9" y="217.3" width=".9" height="10.7" opacity="0.31"/><rect x="56.1" y="214.8" width=".9" height="22.7" opacity="0.28"/><rect x="199.1" y="214.0" width=".9" height="17.8" opacity="0.43"/><rect x="51.9" y="215.7" width=".9" height="10.7" opacity="0.39"/><rect x="256.7" y="216.2" width=".9" height="17.3" opacity="0.47"/><rect x="84.1" y="217.5" width=".9" height="21.6" opacity="0.55"/><g fill="#fff3d0"><rect x="58" y="216" width="12" height="1.6" rx=".8" opacity=".55"/><rect x="60" y="222" width="8" height="1.4" rx=".7" opacity=".45"/><rect x="56" y="229" width="15" height="1.4" rx=".7" opacity=".4"/><rect x="61" y="236" width="6" height="1.2" rx=".6" opacity=".35"/><rect x="58" y="243" width="11" height="1.2" rx=".6" opacity=".3"/><rect x="62" y="251" width="5" height="1" rx=".5" opacity=".25"/></g></g>
+<g fill="#36143e">
+<path d="M84 240Q94 233 120 234Q132 235 136 240Z"/>
+<rect x="94" y="226" width="26" height="10"/><rect x="92" y="224" width="30" height="2.5"/>
+<rect x="102" y="207" width="12" height="20"/><rect x="100" y="205" width="16" height="3"/>
+<rect x="103.5" y="199" width="9" height="6"/><path d="M103 199Q108 189 113 199Z"/><rect x="107.6" y="183" width=".8" height="8"/>
+<rect x="120" y="220" width="7" height="15"/><path d="M119.5 220h8l-4-4z"/>
+</g>
+<g id="lamp"><circle cx="108" cy="202" r="1.8" fill="#ffe7a8"/><circle cx="108" cy="202" r="9" fill="url(#gLamp)"/><circle cx="98" cy="230" r=".9" fill="#ffe7a8"/><circle cx="104" cy="230" r=".9" fill="#ffe7a8"/><circle cx="112" cy="230" r=".9" fill="#ffe7a8"/><rect x="107" y="242" width="2" height="22" fill="#ffd98a" opacity=".35"/></g>
+<g class="ferry"><g fill="#2d1137">
+<path d="M0 258H62L57 266H5Z"/><rect x="8" y="250" width="46" height="8" rx="1"/><rect x="14" y="243" width="32" height="7" rx="1"/><rect x="27" y="233" width="6" height="11"/></g>
+<rect x="27" y="235" width="6" height="2" fill="#ff6b5a"/>
+<g fill="#ffe08a" class="fwin"><rect x="11" y="252" width="2.2" height="2.2"/><rect x="16" y="252" width="2.2" height="2.2"/><rect x="21" y="252" width="2.2" height="2.2"/><rect x="26" y="252" width="2.2" height="2.2"/><rect x="31" y="252" width="2.2" height="2.2"/><rect x="36" y="252" width="2.2" height="2.2"/><rect x="41" y="252" width="2.2" height="2.2"/><rect x="46" y="252" width="2.2" height="2.2"/></g>
+<g fill="#fff" opacity=".35"><circle class="puff" cx="31" cy="229" r="3.2"/><circle class="puff p2" cx="26" cy="224" r="4.2"/></g>
+</g>
+<g fill="#3a1745" class="boat2"><path d="M0 226h16l-2 3h-12z"/><path d="M7 226v-9l6 9z"/></g>
+<g fill="#1f0d27"><circle cx="-8" cy="226" r="28"/><circle cx="20" cy="246" r="22"/><circle cx="-2" cy="262" r="24"/><circle cx="34" cy="268" r="16"/><circle cx="8" cy="210" r="16"/><rect x="10" y="262" width="5" height="40"/></g>
+<path fill="url(#gGround)" d="M0 300H400V360H0Z"/>
+<g stroke="#1f0d27" stroke-width="2.6"><path d="M0 280H400"/><path d="M0 289H400" stroke-width="1.2"/><path d="M12 280V300"/><path d="M42 280V300"/><path d="M72 280V300"/><path d="M102 280V300"/><path d="M132 280V300"/><path d="M162 280V300"/><path d="M192 280V300"/><path d="M222 280V300"/><path d="M252 280V300"/><path d="M282 280V300"/><path d="M312 280V300"/><path d="M342 280V300"/><path d="M372 280V300"/></g>
+<g fill="#1f0d27"><path d="M300 280q-1-9 4-12l1-6 3 4h3l3-4 1 6q4 4 2 12z"/><path d="M312 280q8 3 6 16" stroke="#1f0d27" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<g fill="#1f0d27"><rect x="352" y="214" width="3.4" height="88"/><path d="M353 216q0-9 11-9v2.6q-8.4 0-8.4 6.4z"/><path d="M359 206h11l-2.2 9h-6.6z"/><rect x="349.5" y="298" width="8.4" height="5"/></g>
+<g id="lampp"><circle cx="364.5" cy="214" r="30" fill="url(#gLamp)"/><rect x="361.5" y="209.5" width="6" height="5.5" fill="#ffe7a8"/></g>
+<g id="couple" transform="translate(-39 -69.4) scale(1.2)">
+<g fill="#1a0b22">
+<!-- Halit -->
+<path d="M156 320c-2-20 0-36 8-44c6-6 14-8 23-8c10 0 18 3 23 9c6 8 8 22 6 43z"/>
+<rect x="181" y="258" width="12" height="14" rx="4"/>
+<ellipse cx="187" cy="247" rx="12.5" ry="14"/>
+<ellipse cx="174.6" cy="249" rx="2.6" ry="4"/><ellipse cx="199.4" cy="249" rx="2.6" ry="4"/>
+<path d="M174.8 241c1-9 6-14 12.4-14c6.6 0 11.6 5 12.4 13c-3-4-7-6-12.4-6c-5 0-9 2-12.4 7z"/>
+<!-- Sude -->
+<path d="M203 320c-2-17 0-30 6-37c5-5 11-7 17-7c7 0 13 2 17 7c5 6 6 18 4 37z"/>
+<g transform="rotate(-16 216 258)">
+<ellipse cx="216" cy="252" rx="10.6" ry="12"/>
+<path d="M205.6 250c-1 10-2 22-1 34c1 8 4 14 8 18h10c4-4 6-10 7-18c1-12 0-24-2-34c-3-8-8-11-11-11s-9 3-11 11z"/>
+</g>
+<!-- his arm around her shoulders -->
+<path d="M208 276c10-5 22-6 33-2" stroke="#1a0b22" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+<circle cx="241.5" cy="275" r="4.2"/>
+</g>
+<g id="rim" fill="none" stroke-linecap="round" stroke="#ffb27a">
+<path d="M190 233.4c5 1 9 5 10.4 10" stroke-width="1.1" opacity=".7"/>
+<path d="M226 244c3 8 4 18 3 28" stroke-width="1.1" opacity=".6"/>
+<path d="M243 280c3 6 4 14 4 22" stroke-width="1" opacity=".5"/>
+<path d="M211 270c6-4 14-6 22-5" stroke-width=".9" opacity=".45"/>
+</g>
+<g id="specs" fill="none" stroke="#ffc79a" stroke-width=".9" opacity=".75">
+<path d="M174.6 244.5l2.4 1.5"/><path d="M199.4 244.5l-2.4 1.5"/>
+</g>
+<g fill="none" stroke="#1a0b22" stroke-width="1.1" stroke-linecap="round" class="hairw"><path d="M226 292q5 4 5 10"/><path d="M224 299q4 4 4 9"/></g>
+<!-- bench back in front of them -->
+<g fill="#1a0b22">
+<rect x="120" y="290" width="150" height="7" rx="2"/><rect x="120" y="302" width="150" height="6" rx="2"/>
+<rect x="120" y="316" width="150" height="7" rx="2"/>
+<rect x="126" y="286" width="5" height="61"/><rect x="259" y="286" width="5" height="61"/>
+</g>
+<g fill="none" stroke="#ffb27a" stroke-width=".8" opacity=".35" id="benchrim"><path d="M122 290.4h146"/></g>
+<path d="M276 318l2-11h7l2 11z" fill="#1a0b22"/><rect x="278" y="309" width="7" height="2.4" fill="#c0392b" opacity=".85"/>
+</g>
+<g transform="translate(0 42)"><path id="lh" fill="#ff8fa3" d="M200 172c-3.6-5.4-12.6-1.8-9 5.4l9 7.2l9-7.2c3.6-7.2-5.4-10.8-9-5.4z"/></g>
+</svg>
+    </div>
+    <button class="sbtn" id="setsun" type="button">🌅 Güneşi birlikte batıralım</button>
+    <p class="moonline">Bu gece ay çok güzel, değil mi?</p>
+    <p class="final">Güneş her akşam batar, ertesi sabah yine doğar. Ben de her seferinde yine seni seçerim. Seni seviyorum, sevgilim.</p>
+    <div class="ticket">
+      <div class="k">BU SAYFAYA ÖZEL KUPON</div>
+      <h3>1 adet gün batımı</h3>
+      <dl>
+        <dt>Yer</dt><dd>Moda sahili, aynı bank</dd>
+        <dt>Saat</dt><dd>Güneşin denize indiği an</dd>
+        <dt>Sahibi</dt><dd>Sude</dd>
+        <dt>Geçerlilik</dt><dd>Ömür boyu, istediğin akşam</dd>
+      </dl>
+      <div class="from">Halit'ten, sevgiyle</div>
+    </div>
+    <div class="sig">Daha nice yıllara, birlikte 🌅</div>
+  </div>
+</footer>
+
+<script>
+{
+const photos=[
+ ["#","2023"],
+ ["ilk-gun","8 Aralık 2023","İlk günümüz. Mavi koltuklar, bir amfi ve her şeyin başladığı an.","wide first"],
+ ["2023-12-11","11 Aralık 2023","Üç gün sonra bile gözlerimiz hep birbirindeydi."],
+ ["2023-12-12","12 Aralık 2023","Sen öpücük atarken ben gülmekten kendimi tutamadım.","wide"],
+ ["2023-12-24","24 Aralık 2023","Birbirimizi sosyal medyada ilk kez paylaştığımız gün. Barış Manço Müzesi'ndeydik."],
+ ["#","2024"],
+ ["2024-01-08","8 Ocak 2024","İlk ayımız. Mavi gökyüzü, deniz ve rüzgârda uçuşan saçların.","wide"],
+ ["2024-02-06","6 Şubat 2024","İlk görüntülü konuşmamız.","full"],
+ ["2024-02-22","22 Şubat 2024","İki keçinin bitmek bilmeyen inadı."],
+ ["2024-02-25","25 Şubat 2024","Tuvale el baskısı yaptığımız gün."],
+ ["2024-03-09","9 Mart 2024","Birbirimize sırılsıklam aşıktık."],
+ ["2024-03-13","13 Mart 2024","Bırakmaya hiç niyetim olmayan bir sarılma."],
+ ["2024-03-19","19 Mart 2024","İlk iftarımız.","wide"],
+ ["2024-03-24","24 Mart 2024","Palmiyelerin altında, güneşte, sımsıkı."],
+ ["2024-03-28","28 Mart 2024","Seni taşımak dünyanın en kolay işi."],
+ ["2024-05-07","7 Mayıs 2024","Papatyalar ve onları benden daha çok seven sen.","","Sana ilk çiçeği verirken herkesin içinde beni öpmen :)"],
+ ["2024-05-18","18 Mayıs 2024","Burun buruna, bahar güneşinde.","wide"],
+ ["2024-05-23a","23 Mayıs 2024","Tepeye çıktık, manzaraya değil sana baktım.","wide"],
+ ["2024-05-23b","Bir bahar günü","Aynı gün bir tabelayı işaret ettin… Mesajı aldım 😄"],
+ ["2024-06-12","12 Haziran 2024","Çiğköfte date'imiz.","wide"],
+ ["2024-10-25","25 Ekim 2024","Boğaz kıyısında, film sahnesi gibi bir dans.",""],
+ ["g-isiklar","26 Aralık 2024","Mor çiçekler, binlerce ışık ve burun buruna biz."],
+ ["#","2025"],
+ ["g-kardanadam","Kış · Kardan adam","Dünyanın en tatlı kardan adamı.","wide"],
+ ["g-kar","Kış · Kar günü","Kar yağdı, biz çocuklar gibi sevindik.","wide"],
+ ["g-ortakoy","Kış · Ortaköy","Bere pembe, yanaklar kırmızı, öpücük benden.","wide"],
+ ["g-galata","Kış · Galata","Kulenin gölgesinde bir öpücük daha."],
+ ["g-vapur","Bahar · Vapurda","Güneş gözlükleri, martılar ve bol güneş."],
+ ["g-tasduvar","Bahar · Rami Kütüphanesi","Sana bayılıyorum."],
+ ["g-muze","Yaz · Salt Galata","Sen bir ayağını kaldırınca poz tamamlanıyor."],
+ ["g-kizkulesi","Yaz · Kız Kulesi","Kollarımızla kocaman bir kalp."],
+ ["g-pasta","Sonbahar · Boğaz kıyısı","Arkada Boğaz, elimizde kahve, ama manzaranın en güzeli karşımda oturuyordu."],
+ ["g-yerebatan","Sonbahar · Yerebatan Sarnıcı","Binlerce yıllık sütunlar arasında bile gözün bende."],
+ ["g-tepe","Sonbahar · Çamlıca Kulesi","Bütün İstanbul ayaklarımızın altında, ben yine sana bakıyorum."],
+ ["g-sonbahar","Sonbahar · Turuncu yapraklar","Gri bulutlar ve en güzel gülüşün."],
+ ["g-sokak","Sonbahar · Sokak arasında","Sıradan bir sokak bile seninle güzel."],
+ ["g-kafe","Sonbahar · Bir kafe köşesi","Kafa kafaya, sakin bir öğleden sonra."],
+ ["g-sinema","6 Aralık 2025","İlk tiyatromuz. Perde açılmadan önce bir selfie şart."],
+ ["g-paint","Aralık · untitled - Paint","Hayatımızın en güzel 'untitled' çizimi."],
+ ["#","2026"],
+ ["n-ayna","Bahar · Ayna karşısında","Aynı renkler, aynı gülüş, ayna bile kıskandı."],
+ ["n-heybeliada","Yaz · Heybeliada","Rengârenk bir duvar, güneşli bir ada günü ve omzumda sen."],
+ ["n-beyazceket","Sonbahar · Bir akşam","Gözlüğün değişti, gülüşün hep aynı."],
+ ["n-maviSaat","25 Ekim 2026","İlk konserimiz. Şarkılar başlamadan, gökyüzünün en güzel mavisinde."],
+ ["n-ruzgar","Sonbahar · Rüzgârlı bir gün","Rüzgâr saçlarını dağıtsa da yanağın hep yanağımda."],
+ ["balat","Ve bugün","Balat'ın renkli sokaklarında, hâlâ el ele."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const path=document.getElementById('path');
+let side=0;
+path.innerHTML=photos.map(([f,d,c,k,info])=>f==='#'?`<div class="yr"><span>${esc(d)}</span></div>`:`<figure class="pol ${k||''} ${(side++%2)?'sr':'sl'}" style="margin:0"><img loading="lazy" src="img/${f}.jpg" alt="${esc(c)}"><figcaption><div class="d">${esc(d)}</div><div class="c">${esc(c)}</div></figcaption>${info?`<button class="info" type="button" aria-label="Bu fotoğrafın hikâyesi" aria-expanded="false">i</button><div class="tip" role="tooltip">${esc(info)}</div>`:''}</figure>`).join('');
+path.querySelectorAll('.info').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const f=b.closest('.pol');const o=f.classList.toggle('tipon');b.setAttribute('aria-expanded',o)}));
+document.addEventListener('click',()=>path.querySelectorAll('.tipon').forEach(f=>{f.classList.remove('tipon');f.querySelector('.info').setAttribute('aria-expanded','false')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+path.querySelectorAll('.pol').forEach(p=>io.observe(p));
+
+const start=new Date(2023,11,8,0,0,0);
+const $=id=>document.getElementById(id);
+const tick=()=>{
+  const now=new Date();
+  let y=now.getFullYear()-start.getFullYear();
+  let anchor=new Date(start);anchor.setFullYear(start.getFullYear()+y);
+  if(anchor>now){y--;anchor=new Date(start);anchor.setFullYear(start.getFullYear()+y)}
+  let ms=now-anchor;
+  const d=Math.floor(ms/864e5);ms-=d*864e5;
+  const h=Math.floor(ms/36e5);ms-=h*36e5;
+  const m=Math.floor(ms/6e4);ms-=m*6e4;
+  $('cy').textContent=y;$('cd').textContent=d;$('ch').textContent=h;$('cm').textContent=m;$('cs').textContent=Math.floor(ms/1e3);
+  $('total').textContent=Math.floor((now-start)/864e5).toLocaleString('tr-TR');
+};
+tick();setInterval(tick,1000);
+
+const q=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
+const stops=[
+ ["10.00","11.30","Deniz Nadide Duru Breakfast","Moda'da küçük bir aile kahvaltıcısında ev yapımı reçeller, sıcak pişi, acuka, peynirler ve demli çay. Adını sahibinin annesinden alan, ev sıcaklığında bir yer.","Dışarısı soğuk, içerisi sıcak, karşımda sen. Daha güzel bir sabah olamaz.","Deniz Nadide Duru Breakfast Moda Gürbüztürk Sokak","Moda Caddesi'nden Çarşı'ya geze geze"],
+ ["11.40","12.20","Baylan Pastanesi","1961'den beri yerinde duran Baylan'da efsane Kup Griye, yanında sıcak çikolata. Yani en sevdiğin şey: tatlı bir şeyler içmek.","Kaşığın biri senin, biri benim. Son kaşık yine senin.","Baylan Pastanesi Kadıköy","Kısa bir yürüyüş, atölyeye"],
+ ["12.30","14.00","Birlikte çini boyama","Atelier Simurg'da Esra Hanım bizi bekliyor. İznik desenlerinden birini seçip kendi çinimizi boyuyoruz. Tuvale el baskısı yaptığımız günden sonra ikinci ortak eserimiz.","Fırından çıkınca evde bir köşeye koyarız, her baktığımızda bugünü hatırlarız.","Atelier Simurg Kadıköy","Kapıdan kapıya taksi"],
+ ["14.00","14.30","Okula doğru","Taksiyle yaklaşık 20 dakikada Ziverbey'deyiz, hiç üşümeden. Trafik olursa Söğütlüçeşme'den Ziverbey dolmuşu da var.","14.45'te sınıftayız. Derse geç kalmamak da bir sevgi göstergesi.","Marmara Üniversitesi Göztepe Yerleşkesi",""]
+];
+const meta=[["🥐","#f08a3c","Deniz Nadide Duru",[92,180]],["🍨","#e2557f","Baylan",[124,134]],["🎨","#3a8fb7","Çini atölyesi",[146,152]],["🎓","#5b2a63","Okul",[330,118]]];
+const tmin=t=>{const[h,m]=t.split('.').map(Number);return h*60+m};
+$('stops').innerHTML=stops.map(([a,b,t,w,n,mq,mv],i)=>{const[ic,c]=meta[i];const last=i===stops.length-1;return `<div class="st" id="st${i}" style="--c:${c}"><div class="dot">${i+1}</div><div class="card${last?' goal':''}"><div class="ct"><span class="ic" aria-hidden="true">${ic}</span><h3>${esc(t)}</h3><span class="tm">${a}–${b}</span></div><p>${esc(w)}</p><p class="note">${esc(n)}</p><a class="go" href="${q(mq)}" target="_blank" rel="noopener">📍 Haritada aç</a></div>${mv?`<div class="mv">↓ <span>${esc(mv)}</span></div>`:''}</div>`}).join('');
+document.querySelector('.pins').innerHTML=meta.slice(0,meta.length-1).map(([ic,c,l,[x,y]],i)=>`<g class="pin" tabindex="0" role="button" aria-label="${i+1}. durak: ${l}" data-i="${i}" transform="translate(${x} ${y})"><circle r="13" fill="${c}" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif" font-weight="800" font-size="13">${i+1}</text></g>`).join('');
+document.querySelectorAll('.pin').forEach(g=>{const go=()=>$('st'+g.dataset.i).scrollIntoView({behavior:'smooth',block:'center'});g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+const cdTick=()=>{const now=new Date(),st=new Date(2026,11,8,10,0),en=new Date(2026,11,8,14,45);let txt='';
+ if(now<st){const d=st-now,D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);txt=D>0?`Plana ${D} gün ${H} saat kaldı ⏳`:`Plana ${H} saat ${M} dakika kaldı ⏳`}
+ else if(now<=en){txt='Bugün o gün! 💗';const m=now.getHours()*60+now.getMinutes();stops.forEach(([a,b],i)=>{const el=$('st'+i);el.classList.toggle('now',m>=tmin(a)&&m<tmin(b));el.classList.toggle('done',m>=tmin(b))})}
+ else txt='Bu günü birlikte yaşadık 💗';
+ $('cd').textContent=txt};
+cdTick();setInterval(cdTick,30000);
+$('routeLink').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent('Deniz Nadide Duru Breakfast Moda')+'&destination='+encodeURIComponent('Marmara Üniversitesi Göztepe Yerleşkesi')+'&waypoints='+encodeURIComponent('Baylan Pastanesi Kadıköy|Atelier Simurg Kadıköy')+'&travelmode=driving';
+
+const btn=$('open'),plan=$('plan');
+btn.addEventListener('click',()=>{plan.classList.add('show');btn.setAttribute('aria-expanded','true');btn.textContent='Planımız aşağıda 👇';requestAnimationFrame(()=>plan.scrollIntoView({behavior:'smooth',block:'start'}))});
+
+
+const ss=$('sunset'),sb=$('setsun');
+sb.addEventListener('click',()=>{if(ss.classList.contains('set')){ss.classList.remove('set');sb.textContent='🌅 Güneşi birlikte batıralım';return}ss.classList.add('set');sb.textContent='☀️ Bir kez daha izle'});
+
+const env=$('env'),song=$('song');
+document.documentElement.style.overflow='hidden';
+$('envbtn').addEventListener('click',()=>{env.classList.add('open');song.classList.add('show');setTimeout(()=>{document.documentElement.style.overflow=''},1200)});
+$('songx').addEventListener('click',()=>song.classList.remove('show'));
+const reasons=[
+ "O mavi koltuklu amfide, her şeyin başladığı gün yanımda olduğun için.",
+ "İki keçi gibi inatlaşsak da sonunda hep ortada buluşabildiğimiz için.",
+ "Sana ilk çiçeği verdiğimde herkesin içinde beni öpebildiğin için.",
+ "Yağmurda sırılsıklam olurken bile birlikte gülebildiğimiz için.",
+ "Gün batımına bakarken gözlerinin içinin parladığı için.",
+ "Tatlı bir şey içerken yüzüne yayılan o mutluluk için.",
+ "Bir çiğköfte dürümünü bile en güzel date'e çevirebildiğin için.",
+ "İlk iftarımızda, ilk tiyatromuzda, ilk konserimizde hep yanımda olduğun için.",
+ "Uzaktayken bile ekranın köşesinden bana gülümsediğin için.",
+ "Nikah salonunu gösterip bana doğru yolu gösterdiğin için.",
+ "Üç yıl sonra bile seni her gün yeniden seçmemi bu kadar kolay yaptığın için.",
+ "Hâlâ sebep mi arıyorsun? Seni çok seviyorum işte, o kadar 💗"
+];
+const rg=$('rg');
+rg.innerHTML=reasons.map((r,i)=>`<button class="rc" type="button" aria-label="${i+1}. sebebi çevir"><span class="ri"><span class="rf"><span><b>${i+1}</b><span>♥</span></span></span><span class="rb"><span><small>${i+1}. SEBEP</small>${esc(r)}</span></span></span></button>`).join('');
+const rUpd=()=>{const n=rg.querySelectorAll('.rc.on').length;$('rcnt').textContent=n===12?'12 / 12 ve daha nicesi 💗':`${n} / 12 açıldı`;$('rall').textContent=n===12?'Hepsini kapat':'Hepsini çevir'};
+rg.querySelectorAll('.rc').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');rUpd()}));
+$('rall').addEventListener('click',()=>{const open=rg.querySelectorAll('.rc.on').length<12;rg.querySelectorAll('.rc').forEach((b,i)=>setTimeout(()=>{b.classList.toggle('on',open);rUpd()},i*70))});
+const hb=document.querySelector('.hearts');
+hb.innerHTML=Array.from({length:12},(_,i)=>`<span style="left:${(i*8.3+3)%100}%;animation-delay:${(i*0.75).toFixed(2)}s;font-size:${14+(i%4)*5}px">♥</span>`).join('');
+}
+</script>
+</body>
+</html>
